@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>TileTally — tile, paint &amp; flooring estimator · Open MSME</title>
+  <meta name="description" content="Work out boxes of tiles, litres of paint by coat, adhesive and grout from room dimensions, tile size and lay pattern — with the derivation shown and a printable dealer quote. Free for tile, paint and hardware dealers in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="TileTally — tile, paint &amp; flooring estimator · Open MSME">
+  <meta property="og:description" content="Boxes, tins and bags from room size, tile size and lay pattern — ordered as whole units from one dye lot, with every figure's derivation on the quote.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">tile &amp; paint estimator</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Construction &amp; finishes · India &amp; Philippines</div>
+        <h1>TileTally — tile, paint &amp; flooring estimator</h1>
+        <p class="lede">Room size, tile size and lay pattern in; whole boxes, tins and bags out — with the arithmetic shown, so a dealer can justify every figure at the counter.</p>
+        <div class="who">
+          <span class="pill">Tile, paint &amp; hardware dealers</span>
+          <span class="pill">Finishing contractors</span>
+          <span class="pill reg">One dye lot, ordered once</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+
+        <!-- ------------------------------ INPUTS ------------------------------ -->
+        <section class="card">
+          <h2>Inputs</h2>
+
+          <div class="row2">
+            <div class="field">
+              <label>Currency</label>
+              <div class="seg" role="group" aria-label="Currency">
+                <button type="button" data-cur="INR" aria-pressed="true">₹ INR</button>
+                <button type="button" data-cur="PHP" aria-pressed="false">₱ PHP</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Room dimensions in</label>
+              <div class="seg" role="group" aria-label="Length unit">
+                <button type="button" data-unit="m" aria-pressed="true">metres</button>
+                <button type="button" data-unit="ft" aria-pressed="false">feet</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sec">Room</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="roomL">Floor length</label>
+              <div class="inp has-suf">
+                <input type="number" id="roomL" min="0" step="0.01" inputmode="decimal" value="4">
+                <span class="suf unitsuf">m</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="roomW">Floor width</label>
+              <div class="inp has-suf">
+                <input type="number" id="roomW" min="0" step="0.01" inputmode="decimal" value="3">
+                <span class="suf unitsuf">m</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sec">
+            <label class="chk"><input type="checkbox" id="tileOn" checked> Tiles / flooring</label>
+          </h3>
+          <div data-group="tile">
+            <div class="row2">
+              <div class="field">
+                <label for="tileL">Tile length</label>
+                <div class="inp has-suf">
+                  <input type="number" id="tileL" min="0" step="1" inputmode="numeric" value="600">
+                  <span class="suf">mm</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="tileW">Tile width</label>
+                <div class="inp has-suf">
+                  <input type="number" id="tileW" min="0" step="1" inputmode="numeric" value="600">
+                  <span class="suf">mm</span>
+                </div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="joint">Joint / grout line</label>
+                <div class="inp has-suf">
+                  <input type="number" id="joint" min="0" step="1" inputmode="numeric" value="2">
+                  <span class="suf">mm</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="perBox">Pieces per box <span class="hint">from the carton</span></label>
+                <div class="inp has-suf">
+                  <input type="number" id="perBox" min="0" step="1" inputmode="numeric" placeholder="e.g. 4">
+                  <span class="suf">pcs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pattern">Lay pattern</label>
+              <div class="inp">
+                <select id="pattern">
+                  <option value="straight">Straight / stack bond</option>
+                  <option value="offset">Offset / brick bond</option>
+                  <option value="diagonal" selected>Diagonal 45°</option>
+                </select>
+              </div>
+              <p class="hint" id="pattern-note"></p>
+            </div>
+
+            <div class="field">
+              <label>Wastage allowance</label>
+              <div class="seg" role="group" aria-label="Wastage allowance">
+                <button type="button" data-waste="suggested" aria-pressed="true">Suggested</button>
+                <button type="button" data-waste="custom" aria-pressed="false">My own %</button>
+              </div>
+            </div>
+            <div class="row2" data-group="wsug">
+              <div class="field">
+                <label for="cutLoss">Loss per cut tile <span class="hint">trade allowance</span></label>
+                <div class="inp has-suf">
+                  <input type="number" id="cutLoss" min="0" max="100" step="0.5" inputmode="decimal">
+                  <span class="suf">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="breakage">Breakage &amp; handling</label>
+                <div class="inp has-suf">
+                  <input type="number" id="breakage" min="0" max="100" step="0.5" inputmode="decimal" value="3">
+                  <span class="suf">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="field" data-group="wcustom" hidden>
+              <label for="customWaste">Wastage % to use</label>
+              <div class="inp has-suf">
+                <input type="number" id="customWaste" min="0" max="200" step="0.5" inputmode="decimal" value="10">
+                <span class="suf">%</span>
+              </div>
+              <p class="hint">Overrides the suggestion. The quote prints the figure you set and says it was set by hand.</p>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="adhKg">Adhesive <span class="hint">kg per m², from the bag</span></label>
+                <div class="inp has-suf">
+                  <input type="number" id="adhKg" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 4.5">
+                  <span class="suf">kg/m²</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="adhBag">Adhesive bag size</label>
+                <div class="inp has-suf">
+                  <input type="number" id="adhBag" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 20">
+                  <span class="suf">kg</span>
+                </div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="groutKg">Grout <span class="hint">kg per m², from the bag</span></label>
+                <div class="inp has-suf">
+                  <input type="number" id="groutKg" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0.5">
+                  <span class="suf">kg/m²</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="groutBag">Grout bag size</label>
+                <div class="inp has-suf">
+                  <input type="number" id="groutBag" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 5">
+                  <span class="suf">kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="chk"><input type="checkbox" id="skirtOn"> Skirting cut from the same tile</label>
+            </div>
+            <div class="row2" data-group="skirt" hidden>
+              <div class="field">
+                <label for="skirtH">Skirting height</label>
+                <div class="inp has-suf">
+                  <input type="number" id="skirtH" min="0" step="1" inputmode="numeric" value="100">
+                  <span class="suf">mm</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="skirtDeduct">Door openings to skip</label>
+                <div class="inp has-suf">
+                  <input type="number" id="skirtDeduct" min="0" step="1" inputmode="numeric" value="900">
+                  <span class="suf">mm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sec">
+            <label class="chk"><input type="checkbox" id="paintOn" checked> Paint</label>
+          </h3>
+          <div data-group="paint">
+            <div class="row2">
+              <div class="field">
+                <label for="wallH">Wall height</label>
+                <div class="inp has-suf">
+                  <input type="number" id="wallH" min="0" step="0.01" inputmode="decimal" value="3">
+                  <span class="suf unitsuf">m</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="coats">Coats</label>
+                <div class="inp has-suf">
+                  <input type="number" id="coats" min="1" step="1" inputmode="numeric" value="2">
+                  <span class="suf">×</span>
+                </div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="cov">Coverage <span class="hint">m² per litre, from the tin</span></label>
+                <div class="inp has-suf">
+                  <input type="number" id="cov" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 11">
+                  <span class="suf">m²/L</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="tin">Tin size</label>
+                <div class="inp has-suf">
+                  <input type="number" id="tin" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4">
+                  <span class="suf">L</span>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="chk"><input type="checkbox" id="ceil"> Paint the ceiling too</label>
+            </div>
+            <fieldset class="openings">
+              <legend>Openings deducted from the wall area</legend>
+              <div class="orow">
+                <span class="olabel">Doors</span>
+                <div class="inp"><input type="number" id="doorN" min="0" step="1" inputmode="numeric" value="1" aria-label="Number of doors"></div>
+                <span class="ox">×</span>
+                <div class="inp has-suf"><input type="number" id="doorW" min="0" step="1" inputmode="numeric" value="900" aria-label="Door width in millimetres"><span class="suf">mm</span></div>
+                <span class="ox">×</span>
+                <div class="inp has-suf"><input type="number" id="doorH" min="0" step="1" inputmode="numeric" value="2100" aria-label="Door height in millimetres"><span class="suf">mm</span></div>
+              </div>
+              <div class="orow">
+                <span class="olabel">Windows</span>
+                <div class="inp"><input type="number" id="winN" min="0" step="1" inputmode="numeric" value="2" aria-label="Number of windows"></div>
+                <span class="ox">×</span>
+                <div class="inp has-suf"><input type="number" id="winW" min="0" step="1" inputmode="numeric" value="1200" aria-label="Window width in millimetres"><span class="suf">mm</span></div>
+                <span class="ox">×</span>
+                <div class="inp has-suf"><input type="number" id="winH" min="0" step="1" inputmode="numeric" value="1200" aria-label="Window height in millimetres"><span class="suf">mm</span></div>
+              </div>
+            </fieldset>
+          </div>
+
+          <h3 class="sec">Prices <span class="hint">optional — leave blank to quote quantities only</span></h3>
+          <div class="row2">
+            <div class="field">
+              <label for="pBox">Per box of tiles</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="number" id="pBox" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <div class="field">
+              <label for="pTin">Per tin of paint</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="number" id="pTin" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="pAdh">Per bag of adhesive</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="number" id="pAdh" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <div class="field">
+              <label for="pGrout">Per bag of grout</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="number" id="pGrout" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+          </div>
+
+          <h3 class="sec">Quote heading</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="dealer">Your shop name</label>
+              <div class="inp"><input type="text" id="dealer" maxlength="60" placeholder="Shop name"></div>
+            </div>
+            <div class="field">
+              <label for="dealerPhone">Your phone</label>
+              <div class="inp"><input type="text" id="dealerPhone" maxlength="30" placeholder="Phone"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="customer">Customer</label>
+              <div class="inp"><input type="text" id="customer" maxlength="60" placeholder="Customer name"></div>
+            </div>
+            <div class="field">
+              <label for="jobRef">Job / room</label>
+              <div class="inp"><input type="text" id="jobRef" maxlength="60" placeholder="e.g. Living room, ground floor"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="product">Tile / paint product <span class="hint">prints on the quote</span></label>
+              <div class="inp"><input type="text" id="product" maxlength="80" placeholder="Brand, series, shade"></div>
+            </div>
+            <div class="field">
+              <label for="lot">Dye lot / batch no.</label>
+              <div class="inp"><input type="text" id="lot" maxlength="40" placeholder="Lot number on the boxes"></div>
+            </div>
+          </div>
+
+          <div class="field confirm">
+            <label class="chk"><input type="checkbox" id="confirmed">
+              <span>I have checked the coverage, adhesive and grout figures above against the
+              product label or datasheet.</span></label>
+            <p class="hint">Until this is ticked the quote prints as a <b>DRAFT</b>. Nothing in this
+            tool knows your brand's figures — they are yours to enter and to verify.</p>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="example" type="button">Load example figures</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+        </section>
+
+        <!-- ------------------------------ RESULT ------------------------------ -->
+        <section class="card sticky">
+          <h2>Order list</h2>
+          <div id="banner"></div>
+          <div id="out"></div>
+          <div class="btnrow">
+            <button class="btn" id="print" type="button">Print quote (A4)</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ------------------------------ EXPLAINER ------------------------------ -->
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Every figure below is built from your inputs and shown with its derivation, because the
+        number only helps if the dealer can defend it to the customer at the counter.</p>
+
+        <h3>Tiles</h3>
+        <p><strong>Floor area</strong> = length × width. <strong>Base tiles</strong> =
+        area ÷ one tile's nominal area, <em>rounded up</em> — a part tile still costs a whole tile.
+        The joint width is ignored for this step, which orders a little more tile rather than a
+        little less.</p>
+        <p><strong>The grid</strong> shows how the tiles actually land: how many fit across and down
+        at the <em>pitch</em> (tile + joint), and whether a cut row or cut column is needed. A room
+        that happens to be a whole multiple of the pitch needs no cuts at all — and the tool says so
+        instead of charging a cutting allowance.</p>
+
+        <h3>Why the lay pattern changes the wastage</h3>
+        <p>One wastage percentage does not cover every pattern. A <strong>straight</strong> lay cuts
+        tiles on two edges only, and an offcut often fits the opposite edge. An
+        <strong>offset / brick</strong> lay starts every row with a part tile, so fewer offcuts pair
+        up. A <strong>diagonal 45°</strong> lay cuts <em>every tile that touches a wall</em>, on the
+        diagonal, and those triangular offcuts rarely pair at all.</p>
+        <p>So the suggested wastage is derived, not looked up:</p>
+        <p class="formula">suggested wastage % = ( ceil(cut tiles × loss per cut tile) + ceil(base tiles × breakage %) ) ÷ base tiles</p>
+        <p>The <strong>cut-tile count comes from your room's own geometry</strong> — which is why a
+        45° lay in a small room produces a far bigger allowance than the same lay in a hall. The
+        <strong>loss per cut tile</strong> and the <strong>breakage allowance</strong> are trade
+        allowances, not datasheet values: both are editable, both print on the quote, and the
+        defaults lean conservative on purpose (see the dye-lot note below). You can also set the
+        wastage percentage by hand, and the quote will say it was set by hand.</p>
+
+        <h3>Dye lot — why the surplus matters</h3>
+        <p>Ceramic and vitrified tiles are fired in batches, and shade varies between batches. Tiles
+        from a second lot laid next to the first show as a patch under daylight. That makes a
+        mid-job top-up expensive in a way the arithmetic does not show, so the tool orders the whole
+        job — wastage included — <strong>in one go, in whole boxes, from one lot</strong>, and
+        reports the surplus that rounding leaves you. If that surplus is thin, it says so loudly and
+        tells you how many extra boxes would give you spares worth keeping.</p>
+
+        <h3>Paint</h3>
+        <p><strong>Wall area</strong> = perimeter × wall height, plus the ceiling if you tick it,
+        <em>less</em> every door and window you enter. <strong>Litres per coat</strong> = area ÷
+        coverage; <strong>total litres</strong> = litres per coat × coats; <strong>tins</strong> =
+        total litres ÷ tin size, rounded up. Coverage comes off the tin or the datasheet. With no
+        coverage entered the tool says <em>"no coverage figure entered"</em> and shows no litres at
+        all — it will not guess.</p>
+
+        <h3>Adhesive and grout</h3>
+        <p>Consumption in kg/m² is a product figure printed on the bag — it moves with trowel notch,
+        tile size and bed thickness. Enter it and the tool multiplies by the floor area and rounds up
+        to whole bags. Leave it blank and the tool reports the gap rather than filling it.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions, rounding and what is <em>not</em> in this tool</summary>
+          <p><strong>Nothing about any brand's product is built in.</strong> Coverage per litre,
+          adhesive and grout consumption, pieces per box, bag and tin sizes are all yours to enter.
+          The "Load example figures" button fills plausible round numbers <em>as an example only</em>
+          and stamps the page so you cannot mistake them for product data. Any figure you have not
+          confirmed keeps the quote in DRAFT.</p>
+          <p><strong>Rounding.</strong> Every purchasable unit — tiles, boxes, tins, bags, skirting
+          strips — rounds <em>up</em>: you cannot buy a third of a box. Feet convert to millimetres at
+          exactly 304.8 mm per foot, rounded half away from zero. Money is held in whole paise or
+          centavos and each amount is quantity × unit rate, so no rounding happens inside the total.</p>
+          <p><strong>Units are part of every figure.</strong> Room dimensions are entered in metres
+          or feet and held internally in whole millimetres; areas are shown in both m² and ft²;
+          paint in litres; adhesive and grout in kilograms.</p>
+          <p><strong>Rectangular rooms only.</strong> An L-shaped room should be split into
+          rectangles and estimated one at a time, then the boxes added — but order the whole job on
+          one lot. Columns, alcoves, wardrobes and stair treads are not deducted or added.</p>
+          <p><strong>Not included:</strong> herringbone, basketweave, modular/multi-size and mixed-format
+          lays (their cut waste is not the same as any of the three patterns here); levelling screed,
+          primer, sealer, waterproofing and tile spacers; labour; freight; tax. Prices are plain unit
+          rates — no GST, VAT or discount is applied.</p>
+          <p><strong>Everything stays in your browser.</strong> There is no account, no server and no
+          network call. Close the tab and nothing is kept.</p>
+        </details>
+
+        <h3>Other Open MSME tools for a construction job</h3>
+        <ul class="xlinks">
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rebarcalc-bbs-steel-weight/">RebarCalc — bar bending schedule &amp; steel weight</a> — the steel in the slab and columns.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/mixmate-concrete-mortar-calculator/">MixMate — concrete &amp; mortar calculator</a> — cement, sand and aggregate for the structure and the bed below your tiles.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All Open MSME tools</a></li>
+        </ul>
+
+        <div class="note">An estimating aid for the counter, not a specification. Confirm coverage,
+        pieces per box and lot numbers against the product and the supplier before you order.</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- The printable quote. Hidden on screen, laid out for A4 in tool.css. -->
+  <div class="printout" id="printout" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/estimator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

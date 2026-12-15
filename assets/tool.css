@@ -1,0 +1,103 @@
+/* TileTally — tool-specific layout on top of the shared Open MSME style sheet. */
+
+/* ---- form extras ---- */
+h3.sec { margin:22px 0 12px; padding-top:14px; border-top:1px solid var(--line); font-size:.93rem; color:var(--ink); }
+h3.sec:first-of-type { border-top:none; padding-top:0; margin-top:4px; }
+h3.sec .hint { font-weight:400; font-size:.78rem; color:var(--ink-3); }
+label.chk { display:flex; align-items:flex-start; gap:8px; font-size:.88rem; font-weight:600; color:var(--ink); cursor:pointer; }
+label.chk input { accent-color:var(--tool); width:16px; height:16px; margin:2px 0 0; flex:none; }
+label.chk span { font-weight:500; color:var(--ink-2); }
+.field.confirm { margin-top:18px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--line); border-left:3px solid var(--tool); border-radius:8px; }
+.field.confirm .hint { margin:6px 0 0; }
+.openings { border:1px solid var(--line); border-radius:8px; padding:10px 12px 4px; margin:0 0 14px; }
+.openings legend { font-size:.8rem; font-weight:600; color:var(--ink-2); padding:0 6px; }
+.orow { display:flex; align-items:center; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
+.orow .olabel { font-size:.82rem; color:var(--ink-2); min-width:62px; }
+.orow .ox { font-family:var(--mono); font-size:.8rem; color:var(--ink-3); }
+.orow .inp { flex:1 1 72px; min-width:72px; }
+.orow .inp input { padding-left:10px; }
+
+/* ---- result panel ---- */
+.banner { font-size:.84rem; border-radius:8px; padding:10px 12px; margin:0 0 14px; border:1px solid; }
+.banner.draft { background:color-mix(in srgb,var(--warn) 12%,var(--surface)); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); color:var(--ink); }
+.banner.ready { background:color-mix(in srgb,var(--ok) 10%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); color:var(--ink); }
+.banner b { font-family:var(--mono); letter-spacing:.03em; }
+
+.headline { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin:0 0 16px; }
+.hl { background:var(--surface-2); border:1px solid var(--line); border-top:3px solid var(--tool); border-radius:8px; padding:10px 12px; }
+.hl .k { font-size:.74rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; }
+.hl .v { font-size:1.5rem; font-weight:800; line-height:1.15; color:var(--tool-text); font-variant-numeric:tabular-nums; }
+.hl .u { font-size:.78rem; color:var(--ink-3); }
+.hl.muted { border-top-color:var(--line-2); }
+.hl.muted .v { font-size:.92rem; font-weight:600; color:var(--ink-3); }
+
+.block { margin:0 0 18px; }
+.block > h3 { margin:0 0 8px; font-size:.9rem; color:var(--ink); }
+table.deriv { width:100%; border-collapse:collapse; font-size:.83rem; }
+table.deriv td { padding:5px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); }
+table.deriv td.num { text-align:right; font-family:var(--mono); white-space:nowrap; color:var(--ink); font-variant-numeric:tabular-nums; padding-left:10px; }
+table.deriv tr.total td { font-weight:700; color:var(--ink); border-bottom:2px solid var(--line-2); }
+table.deriv tr.sub td { color:var(--ink-3); font-size:.78rem; border-bottom:none; padding-top:0; }
+table.deriv td .why { display:block; color:var(--ink-3); font-size:.76rem; font-family:var(--mono); }
+
+.flag { font-size:.83rem; border-radius:8px; padding:10px 12px; margin:10px 0 0; border:1px solid var(--line); border-left:3px solid var(--line-2); background:var(--surface-2); color:var(--ink-2); }
+.flag.bad { border-left-color:var(--bad); }
+.flag.warn { border-left-color:var(--warn); }
+.flag.ok { border-left-color:var(--ok); }
+.flag b { color:var(--ink); }
+.flag ul { margin:6px 0 0; padding-left:18px; }
+.flag li { margin:3px 0; }
+
+/* ---- explainer extras ---- */
+.formula { font-family:var(--mono); font-size:.82rem; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; color:var(--ink-2); overflow-x:auto; }
+.xlinks { list-style:none; padding:0; }
+.xlinks li { margin:8px 0; font-size:.9rem; color:var(--ink-2); }
+.xlinks a { font-weight:600; }
+
+/* ---- the printable A4 quote ----
+   Hidden on screen; the only thing printed. Rows and blocks never split across a
+   page break, so a quote that runs to two pages still reads as a document. */
+.printout { display:none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  html, body { background:#fff; }
+  main#app, .topbar, .foot { display:none !important; }
+  .printout {
+    display:block; color:#000;
+    font:10pt/1.4 Helvetica,Arial,sans-serif;
+  }
+  .printout .qhead { display:flex; justify-content:space-between; align-items:flex-start;
+    gap:8mm; border-bottom:1pt solid #000; padding-bottom:3mm; margin-bottom:4mm; }
+  .printout h1 { font-size:15pt; margin:0 0 1mm; }
+  .printout .qsub { font-size:9pt; margin:0; color:#333; }
+  .printout .qright { text-align:right; font-size:9pt; white-space:nowrap; }
+  .printout .draftmark { border:1.2pt solid #000; padding:2mm 3mm; margin:0 0 4mm;
+    font-size:9.5pt; break-inside:avoid; }
+  .printout .draftmark b { font-size:11pt; letter-spacing:.06em; }
+  .printout h2 { font-size:10.5pt; margin:5mm 0 2mm; break-after:avoid; }
+  .printout table { width:100%; border-collapse:collapse; margin:0 0 3mm; }
+  .printout table th, .printout table td { border:.5pt solid #555; padding:1.3mm 2mm;
+    text-align:left; vertical-align:top; font-size:9pt; }
+  .printout table thead th { background:#eceae4; font-size:8.5pt; }
+  .printout table td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .printout table tr { break-inside:avoid; }
+  .printout table tr.total td { font-weight:700; background:#f4f3ef; }
+  .printout .kv td:first-child { width:38%; background:#f7f6f3; }
+  .printout .qnote { font-size:8.5pt; color:#222; border:.5pt solid #555; padding:2mm 2.5mm;
+    margin:0 0 3mm; break-inside:avoid; }
+  /* The basis note is long: let it flow over a page break rather than leave half a
+     blank page, but never split one of its lines. */
+  .printout .qnote.basis { break-inside:auto; }
+  .printout .qnote li { break-inside:avoid; }
+  .printout .qnote b { font-size:9pt; }
+  .printout .qnote ul { margin:1.5mm 0 0; padding-left:5mm; }
+  .printout .qnote li { margin:.8mm 0; }
+  .printout .qsign { display:flex; justify-content:space-between; gap:10mm; margin-top:8mm;
+    break-inside:avoid; font-size:9pt; }
+  .printout .qsign div { border-top:.5pt solid #000; padding-top:1.5mm; width:45%; }
+  .printout .qfoot { margin-top:5mm; padding-top:2mm; border-top:.5pt solid #555;
+    font-size:8pt; color:#333; break-inside:avoid; }
+  .printout section { break-inside:avoid; }
+  .printout .wide { break-inside:auto; }
+}
